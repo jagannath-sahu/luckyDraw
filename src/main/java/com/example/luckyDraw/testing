@@ -1,0 +1,39 @@
+curl -X POST http://localhost:8080/api/register \
+-H "Content-Type: application/json" \
+-d '{
+  "aadhar": "123456789012",
+  "email": "test@test.com",
+  "mobile": "9999999999"
+}'
+
+{"userId":1,"email":"test@test.com","mobile":"9999999999","message":"Registered successfully"}
+
+Verify DB:
+select * from user_registration;
+
+Verify Redis Lock:
+docker exec -it setup_redis-node-0_1 redis-cli -c -p 6379 -a pkqw3GUuyz4tpmA
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+127.0.0.1:6379> SCAN 0 MATCH reg_lock:*
+1) "76"
+2) (empty array)
+
+GET reg_lock:<fullhash>
+-----------------------------
+insert into lucky_draw_event(name, draw_time, status, winner_count)
+values ('Draw-1', now(), 'OPEN', 1);
+
+curl -X POST http://localhost:8080/draw/enroll \
+-H "Content-Type: application/json" \
+-d '{
+  "drawId": 1,
+  "aadharNumber": "123456789012"
+}'
+
+curl -X POST http://localhost:8080/draw/enroll -H "Content-Type: application/json" -d '{
+  "drawId": 1,
+  "aadharNumber": "123456789012"
+}'
+Enrolled successfully
+
+

@@ -1,0 +1,13 @@
+jagannath@JSAHU-NB:~/jagannath/luckyFrawe$ docker exec -it setup_redis-node-0_1 redis-cli -c -p 6379 -a pkqw3GUuyz4tpmA
+Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.
+127.0.0.1:6379> SET x 1
+-> Redirected to slot [16287] located at 172.46.0.4:6379
+OK
+172.46.0.4:6379> GET x
+"1"
+172.46.0.4:6379>
+
+--------------------
+or
+
+redis-cli -c -p 6379 --user default --pass pkqw3GUuyz4tpmA
